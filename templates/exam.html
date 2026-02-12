@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+let timeLeft = 600;  // 10 minutes
+
+function countdown() {
+    if (timeLeft <= 0) {
+        alert("Time is up! Submitting exam.");
+        document.querySelector("form").submit();
+    } else {
+        document.getElementById("timer").innerText = timeLeft;
+        timeLeft--;
+    }
+}
+
+setInterval(countdown, 1000);
+</script>
+
+<body>
+
+    <div class="container">
+        <h2>Exam Question</h2>
+            <h3>Time Left: <span id="timer">600</span> seconds</h3>
+
+        <form method="POST" class="card">
+            <p class="question"><b>{{ question[2] }}</b></p>
+
+            <label><input type="radio" name="answer" value="{{ question[3] }}"> {{ question[3] }}</label><br>
+            <label><input type="radio" name="answer" value="{{ question[4] }}"> {{ question[4] }}</label><br>
+            <label><input type="radio" name="answer" value="{{ question[5] }}"> {{ question[5] }}</label><br>
+            <label><input type="radio" name="answer" value="{{ question[6] }}"> {{ question[6] }}</label><br>
+
+            <br>
+            <button type="submit" name="action" value="next">Next</button>
+            <button type="submit" name="action" value="skip">Skip</button>
+            <button type="submit" name="action" value="end">End Exam</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
